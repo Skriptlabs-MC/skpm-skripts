@@ -3,9 +3,8 @@ every 10 minutes:
     wait 10 seconds
 
     set {_removed} to 0
-    loop all entities:
-        if loop-entity is dropped item:
-            remove loop-entity
-            add 1 to {_removed}
+    loop all dropped items:
+        delete loop-value
+        add 1 to {_removed}
 
     broadcast "&aCleanup complete. Removed &f%{_removed}% &adropped items."

@@ -1,0 +1,10 @@
+every 10 minutes:
+    broadcast "&eGround item cleanup will run in 10 seconds."
+    wait 10 seconds
+
+    set {_removed} to 0
+    loop all dropped items:
+        delete loop-value
+        add 1 to {_removed}
+
+    broadcast "&aCleanup complete. Removed &f%{_removed}% &adropped items."

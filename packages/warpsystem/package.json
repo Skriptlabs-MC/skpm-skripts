@@ -1,27 +1,27 @@
 {
   "name": "warpsystem",
   "displayname": "Warp System",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Adds admin-managed public warps with create, teleport, delete, and listing commands for server navigation.",
+  "short": "Creates and manages public warps with commands",
   "author": "copilot-agent",
-  "website": "https://skriptpacks.dev/warpsystem",
+  "website": "https://sk.efenow.xyz/warpsystem",
   "media": {
-    "logo": "https://cdn.skriptpacks.dev/logos/warpsystem.png",
-    "youtube": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    "screenshots": [
-      "https://cdn.skriptpacks.dev/ss/warpsystem1.png",
-      "https://cdn.skriptpacks.dev/ss/warpsystem2.png"
-    ]
+    "logo": "https://sk.efenow.xyz/logos/warpsystem"
   },
   "depends": [],
   "pluginDepends": {},
   "skript": ">=2.7",
-  "tags": ["teleport", "utility", "admin"],
+  "tags": [
+    "teleport",
+    "utility",
+    "admin"
+  ],
   "minServer": "1.20",
   "license": "MIT",
   "security": {
-    "status": "verified",
-    "risk": 3,
-    "lastScan": "2026-04-19"
+    "status": "static-scan",
+    "risk": 0,
+    "lastScan": "2026-12-25"
   }
 }

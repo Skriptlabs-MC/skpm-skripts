@@ -1,0 +1,42 @@
+# This workflow has secrets and a token that can write. It must only run code of the default branch, which is what these
+# events check out: never check out a pull request here, and never put event data into "run".
+#
+# It does not use pull_request_target, because GitHub blocks that event in public repositories by default. The hourly run
+# finds pull requests for which Checks did not run, for example because of a merge conflict or a missing approval, or
+# because the pull request changes the Checks workflow.
+name: Moderation
+on:
+  workflow_run:
+    workflows: [Checks]
+    types: [requested, completed]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Number of a pull request to review again, for example after an outage of the LLM service
+        required: false
+permissions:
+  contents: read
+  # For the comment and the labels, including the creation of the two labels on the first run.
+  pull-requests: write
+# Every run looks at all open pull requests, so a run that waits can replace another one.
+concurrency:
+  group: moderation
+jobs:
+  moderate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node tools/ci-moderate.mjs
+        env:
+          PULL_REQUEST: ${{ inputs.pull_request }}
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}

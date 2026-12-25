@@ -1,0 +1,55 @@
+name: Index
+on:
+  push:
+    branches: [main]
+  # A push whose message contains "[skip ci]" starts no workflow. This run catches up.
+  schedule:
+    - cron: '43 4 * * *'
+  workflow_dispatch:
+    inputs:
+      review:
+        description: Also ask the LLM about packages that never had an LLM review
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: index
+jobs:
+  index:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          # The history holds the last scan result of a package whose package.json was replaced.
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Scan, write and sign the index
+        run: node tools/skpm.mjs index --security ${REVIEW:+--review}
+        env:
+          REVIEW: ${{ inputs.review && 'yes' || '' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}
+          SKPM_SIGNING_KEY: ${{ secrets.SKPM_SIGNING_KEY }}
+      - run: node tools/skpm.mjs verify
+        env:
+          SKPM_PUBLIC_KEY: ${{ vars.SKPM_PUBLIC_KEY }}
+      # A push with this token starts no workflow, so this cannot loop.
+      - name: Commit changes
+        run: |
+          git add -A -- 'index.json*' packages
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update index and scan results"
+          git push
