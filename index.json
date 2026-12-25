@@ -1,82 +1,178 @@
 {
+  "afkmanager": {
+    "version": "1.0.1",
+    "name": "AFK Manager",
+    "short": "Automatically marks inactive players as AFK",
+    "logo": "https://sk.efenow.xyz/logos/afkmanager",
+    "tags": [
+      "moderation",
+      "chat",
+      "utility"
+    ],
+    "url": "/packages/afkmanager",
+    "author": "copilot-agent",
+    "depends": [],
+    "sha256": {
+      "main.sk": "262ae2aaaa2879e91226270b78a35ae39cfd769c5eaee98ca4213aa0000473ad",
+      "package.json": "de89efc216a432155e9e4e8ed389c026d35d6c2df965b31d5ab2110c85059f87"
+    }
+  },
+  "autocleanup": {
+    "version": "1.0.1",
+    "name": "Auto Cleanup",
+    "short": "Removes dropped items on a timer to reduce lag",
+    "logo": "https://sk.efenow.xyz/logos/autocleanup",
+    "tags": [
+      "performance",
+      "utility"
+    ],
+    "url": "/packages/autocleanup",
+    "author": "copilot-agent",
+    "depends": [],
+    "sha256": {
+      "main.sk": "ac9ec191e37c68d900bb80d5a2707e96030c27fd23075cdc62771e1e2af315ba",
+      "package.json": "4d3517407d2e2f48c25160413808c63f795b333ab6407586a313e7a70cd31d32"
+    }
+  },
   "dailyreward": {
     "version": "1.0.0",
     "name": "Daily Reward",
     "short": "Lets players claim a once-per-day starter reward",
-    "logo": "https://cdn.skriptpacks.dev/logos/dailyreward.png",
-    "tags": ["economy", "rewards", "utility"],
-    "url": "/packages/dailyreward"
+    "logo": "https://sk.efenow.xyz/logos/dailyreward",
+    "tags": [
+      "economy",
+      "rewards",
+      "utility"
+    ],
+    "url": "/packages/dailyreward",
+    "author": "copilot-agent",
+    "depends": [],
+    "sha256": {
+      "main.sk": "d761c5d3b98eddce51cca6ff6b39e8430335d91cd5c2c4fc8af0a7c0dfc03c76",
+      "package.json": "9153f499fa6c88d9a9a01dd14d5858d5a8ccfb71196ecd5b3cd27e02f5fd8857"
+    }
   },
   "homesystem": {
     "version": "1.0.0",
     "name": "Home System",
     "short": "Simple sethome, home, and delhome commands",
-    "logo": "https://cdn.skriptpacks.dev/logos/homesystem.png",
-    "tags": ["teleport", "utility"],
-    "url": "/packages/homesystem"
-  },
-  "tparequests": {
-    "version": "1.0.0",
-    "name": "TPA Requests",
-    "short": "Adds player teleport requests with accept and deny",
-    "logo": "https://cdn.skriptpacks.dev/logos/tparequests.png",
-    "tags": ["teleport", "social", "utility"],
-    "url": "/packages/tparequests"
-  },
-  "starterkit": {
-    "version": "1.0.0",
-    "name": "Starter Kit",
-    "short": "Gives new players a balanced one-time kit",
-    "logo": "https://cdn.skriptpacks.dev/logos/starterkit.png",
-    "tags": ["survival", "utility", "newplayers"],
-    "url": "/packages/starterkit"
-  },
-  "autocleanup": {
-    "version": "1.0.0",
-    "name": "Auto Cleanup",
-    "short": "Removes dropped items on a timer to reduce lag",
-    "logo": "https://cdn.skriptpacks.dev/logos/autocleanup.png",
-    "tags": ["performance", "utility"],
-    "url": "/packages/autocleanup"
+    "logo": "https://sk.efenow.xyz/logos/homesystem",
+    "tags": [
+      "teleport",
+      "utility"
+    ],
+    "url": "/packages/homesystem",
+    "author": "copilot-agent",
+    "depends": [],
+    "sha256": {
+      "main.sk": "5e52722b6b296c97fa79f2c73012e4d267a2626d49f2f7295e9ab4027749b756",
+      "package.json": "8507b89abd27f34e823093ffb97367ef97b3385d0627a341467dd80076506651"
+    }
   },
   "motdplus": {
     "version": "1.0.0",
     "name": "MOTD Plus",
     "short": "Sends a clean welcome message and tip to players",
-    "logo": "https://cdn.skriptpacks.dev/logos/motdplus.png",
-    "tags": ["chat", "utility"],
-    "url": "/packages/motdplus"
-  },
-  "voterewards": {
-    "version": "1.0.0",
-    "name": "Vote Rewards",
-    "short": "Lets players claim periodic vote-style rewards",
-    "logo": "https://cdn.skriptpacks.dev/logos/voterewards.png",
-    "tags": ["rewards", "economy", "utility"],
-    "url": "/packages/voterewards"
+    "logo": "https://sk.efenow.xyz/logos/motdplus",
+    "tags": [
+      "chat",
+      "utility"
+    ],
+    "url": "/packages/motdplus",
+    "author": "copilot-agent",
+    "depends": [],
+    "sha256": {
+      "main.sk": "8f6ded5eac929ee2fd62e8b83593838ca16482e09506dd8f0a53d86c4746896e",
+      "package.json": "58f48b37c4133d7f911c2330b281936cf6df4fbfca5ea19a03861175d58ae8f5"
+    }
   },
   "playtimetracker": {
     "version": "1.0.0",
     "name": "Playtime Tracker",
     "short": "Tracks total playtime and shows it with a command",
-    "logo": "https://cdn.skriptpacks.dev/logos/playtimetracker.png",
-    "tags": ["stats", "utility"],
-    "url": "/packages/playtimetracker"
+    "logo": "https://sk.efenow.xyz/logos/playtimetracker",
+    "tags": [
+      "stats",
+      "utility"
+    ],
+    "url": "/packages/playtimetracker",
+    "author": "copilot-agent",
+    "depends": [],
+    "sha256": {
+      "main.sk": "132b9900c2416507aeb868a40ad358f6eebaea596d38cc9e04633de6074d197e",
+      "package.json": "0afe2367678e36217ed72ace4515c304608fc869efe49abea8f934422ed2e7ee"
+    }
   },
-  "afkmanager": {
+  "starterkit": {
     "version": "1.0.0",
-    "name": "AFK Manager",
-    "short": "Automatically marks inactive players as AFK",
-    "logo": "https://cdn.skriptpacks.dev/logos/afkmanager.png",
-    "tags": ["moderation", "chat", "utility"],
-    "url": "/packages/afkmanager"
+    "name": "Starter Kit",
+    "short": "Gives new players a balanced one-time kit",
+    "logo": "https://sk.efenow.xyz/logos/starterkit",
+    "tags": [
+      "survival",
+      "utility",
+      "newplayers"
+    ],
+    "url": "/packages/starterkit",
+    "author": "copilot-agent",
+    "depends": [],
+    "sha256": {
+      "main.sk": "3221d279b4b4b29dd54569bfda4eda97afc7398bbafc937d626fb6c165c00157",
+      "package.json": "1258a4083488d91b84a1c285bcae49a0473f7ef96a3bcdb405951c9ecf7a4040"
+    }
+  },
+  "tparequests": {
+    "version": "1.0.0",
+    "name": "TPA Requests",
+    "short": "Adds player teleport requests with accept and deny",
+    "logo": "https://sk.efenow.xyz/logos/tparequests",
+    "tags": [
+      "teleport",
+      "social",
+      "utility"
+    ],
+    "url": "/packages/tparequests",
+    "author": "copilot-agent",
+    "depends": [],
+    "sha256": {
+      "main.sk": "86df53b96ed66a858741ab83cb6feae63417b3d3f6a7906e802b8cd5dd53a36b",
+      "package.json": "2b3301da21936a8dc3bbc30615d496b66123b4453e758e1d054cbbfe1d558431"
+    }
+  },
+  "voterewards": {
+    "version": "1.0.0",
+    "name": "Vote Rewards",
+    "short": "Lets players claim periodic vote-style rewards",
+    "logo": "https://sk.efenow.xyz/logos/voterewards",
+    "tags": [
+      "rewards",
+      "economy",
+      "utility"
+    ],
+    "url": "/packages/voterewards",
+    "author": "copilot-agent",
+    "depends": [],
+    "sha256": {
+      "main.sk": "6df509988c23610f4d9bde84d6fd8e89db223bb02b4c4ad77f860af607797b29",
+      "package.json": "4109f1da659304d71a3f8fe8202ca3dee8a413cb33e679d4573a0868a6d96c0c"
+    }
   },
   "warpsystem": {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "Warp System",
     "short": "Creates and manages public warps with commands",
-    "logo": "https://cdn.skriptpacks.dev/logos/warpsystem.png",
-    "tags": ["teleport", "utility", "admin"],
-    "url": "/packages/warpsystem"
+    "logo": "https://sk.efenow.xyz/logos/warpsystem",
+    "tags": [
+      "teleport",
+      "utility",
+      "admin"
+    ],
+    "url": "/packages/warpsystem",
+    "author": "copilot-agent",
+    "depends": [],
+    "sha256": {
+      "main.sk": "012bdcb50958a00f61621194a86d1ec9d88fc677a878f7454f1950e4fd282b38",
+      "package.json": "f2e22cf92079f95df486bb06486057d9880d5b0ff1cd56654203fd3baf28873d"
+    }
   }
 }

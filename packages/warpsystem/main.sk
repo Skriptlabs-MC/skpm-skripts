@@ -3,7 +3,7 @@ command /setwarp <text>:
     description: Create or update a warp.
     trigger:
         set {warp.location::%arg-1%} to location of player
-        if arg-1 is not in {warp.list::*}:
+        if {warp.list::*} does not contain arg-1:
             add arg-1 to {warp.list::*}
         send "&aWarp &f%arg-1% &aset."
 

@@ -1,0 +1,25 @@
+name: Checks
+on:
+  pull_request:
+    # "edited" includes a change of the target branch, which starts the moderation again.
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The second commit is the state before the pull request or push.
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node --test
+      - run: node tools/skpm.mjs validate
+      - run: node tools/skpm.mjs scan --changed HEAD^1

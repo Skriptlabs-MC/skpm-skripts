@@ -1,0 +1,33 @@
+name: Publish a Skript package to SKPM
+description: Validates and scans a package and opens or updates its pull request in the SKPM registry
+inputs:
+  folder:
+    description: Folder with package.json and main.sk
+    default: .
+  token:
+    description: GitHub token of the author that can fork the registry and open pull requests. The built-in token of the workflow cannot.
+    required: true
+  message:
+    description: Changelog text for this version. Without it, the commits since the previous version are used
+    default: ''
+  dry-run:
+    description: Set to "true" to check the package without sending anything
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 22
+    - shell: bash
+      # Inputs go through the environment, because an expression in "run" would be executed as shell code.
+      run: |
+        options=()
+        if [ -n "$MESSAGE" ]; then options+=("--message=$MESSAGE"); fi
+        if [ "$DRY_RUN" = "true" ]; then options+=(--dry-run); fi
+        node "$GITHUB_ACTION_PATH/tools/skpm.mjs" publish "${options[@]}" -- "$FOLDER"
+      env:
+        FOLDER: ${{ inputs.folder }}
+        MESSAGE: ${{ inputs.message }}
+        DRY_RUN: ${{ inputs.dry-run }}
+        GITHUB_TOKEN: ${{ inputs.token }}

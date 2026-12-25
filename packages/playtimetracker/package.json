@@ -3,25 +3,24 @@
   "displayname": "Playtime Tracker",
   "version": "1.0.0",
   "description": "Tracks cumulative player playtime across sessions and displays it through an easy command.",
+  "short": "Tracks total playtime and shows it with a command",
   "author": "copilot-agent",
-  "website": "https://skriptpacks.dev/playtimetracker",
+  "website": "https://sk.efenow.xyz/playtimetracker",
   "media": {
-    "logo": "https://cdn.skriptpacks.dev/logos/playtimetracker.png",
-    "youtube": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    "screenshots": [
-      "https://cdn.skriptpacks.dev/ss/playtimetracker1.png",
-      "https://cdn.skriptpacks.dev/ss/playtimetracker2.png"
-    ]
+    "logo": "https://sk.efenow.xyz/logos/playtimetracker"
   },
   "depends": [],
   "pluginDepends": {},
   "skript": ">=2.7",
-  "tags": ["stats", "utility"],
+  "tags": [
+    "stats",
+    "utility"
+  ],
   "minServer": "1.20",
   "license": "MIT",
   "security": {
-    "status": "verified",
-    "risk": 2,
-    "lastScan": "2026-04-19"
+    "status": "static-scan",
+    "risk": 0,
+    "lastScan": "2026-12-25"
   }
 }

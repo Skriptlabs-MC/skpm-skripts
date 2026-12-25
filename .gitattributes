@@ -1,0 +1,2 @@
+# index.json holds hashes of the raw bytes, so Git must never convert line endings.
+* -text

@@ -1,0 +1,16 @@
+{
+  "name": "skpm-skripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Skript package registry and the skpm publishing tool",
+  "type": "module",
+  "bin": {
+    "skpm": "tools/skpm.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.2"
+  }
+}
